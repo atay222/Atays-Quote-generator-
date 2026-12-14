@@ -74,4 +74,4 @@
 
 Эркинов Атай, группа SCA-25A
 
- https://drive.google.com/file/d/1KqcVbwVrcqElIuQw1SEksw9v2io2sOyR/view?usp=sharing
+https://drive.google.com/file/d/13MZ9qL3CO09pfC0uwVADT32y36_GPLBI/view?usp=sharing
