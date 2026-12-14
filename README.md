@@ -73,3 +73,5 @@
 ## Автор
 
 Эркинов Атай, группа SCA-25A
+
+ https://drive.google.com/file/d/1KqcVbwVrcqElIuQw1SEksw9v2io2sOyR/view?usp=sharing
