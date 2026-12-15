@@ -1,3 +1,34 @@
+:root {
+    --bg: #f5f6fc;
+    --text: #243654;
+    --title: #182a47;
+    --muted: #6b7a92;
+    --accent: #5035f2;
+    --accent-dark: #3f25d9;
+    --accent-soft: #eceaff;
+    --quote-mark: #d3dbff;
+    --card: #ffffff;
+    --border: #e3e7f2;
+    --glow: rgba(120, 100, 255, 0.18);
+    --shadow: rgba(80, 53, 242, 0.28);
+    --quote-font: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+[data-theme="dark"] {
+    --bg: #0f1020;
+    --text: #e4e8f5;
+    --title: #ffffff;
+    --muted: #8d97b0;
+    --accent: #8571ff;
+    --accent-dark: #7260f0;
+    --accent-soft: #25264a;
+    --quote-mark: #31365f;
+    --card: #181a2c;
+    --border: #2a2d46;
+    --glow: rgba(110, 90, 255, 0.16);
+    --shadow: rgba(0, 0, 0, 0.55);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,10 +37,24 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #243654;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
-    padding: 34px 40px 40px;
+    padding: 34px 40px 60px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Фон: один постоянный мягкий градиент */
+.bg {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background:
+        radial-gradient(700px 450px at 10% 0%, var(--glow), transparent 70%),
+        radial-gradient(600px 420px at 100% 60%, var(--glow), transparent 70%);
 }
 
 .container {
@@ -19,53 +64,207 @@ body {
 }
 
 /* Заголовок */
-.page-title {
-    text-align: center;
-    font-size: 36px;
-    line-height: 46px;
-    color: #182a47;
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
-/* Блок цитаты */
-.quote-content {
-    position: relative;
-    margin: 14px -24px 0;
-    padding: 30px 40px 0;
-    min-height: 208px;
+.page-title {
+    font-size: 36px;
+    line-height: 46px;
+    color: var(--title);
     text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.title-quote {
+    color: var(--accent);
+}
+
+.icon-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+#theme {
+    position: absolute;
+    right: 0;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+}
+
+/* Поиск */
+.search {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px -16px var(--shadow);
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.search input:focus {
+    outline: none;
+}
+
+.search:focus-within {
+    border-color: var(--accent);
+}
+
+.search button {
+    padding: 0 24px;
+    border: none;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.search button:hover {
+    background: var(--accent-dark);
+}
+
+/* Карточка цитаты */
+.card {
+    position: relative;
+    margin: 26px 0 0;
+    padding: 64px 48px 46px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -35px var(--shadow);
+    transition: background 0.3s;
+}
+
+/* Цветная полоска сверху */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #5035f2, #8f7bff, #5035f2);
+}
+
+.quote-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-content.fade {
+    animation: fade 0.45s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 #quote {
+    font-family: var(--quote-font);
     font-size: 30px;
     font-style: italic;
-    line-height: 42px;
+    font-weight: 500;
+    line-height: 44px;
 }
 
+/* Имя автора — кликабельное */
 #author {
-    display: block;
-    margin-top: 52px;
-    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    font-size: 19px;
+    font-weight: 700;
     line-height: 28px;
-    color: #5035f2;
+    color: var(--accent);
+    cursor: pointer;
+    border-bottom: 2px dotted transparent;
+    transition: border-color 0.2s;
+}
+
+#author::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+#author:hover,
+#author:focus-visible {
+    border-bottom-color: var(--accent);
+    outline: none;
 }
 
 .quote-side {
     position: absolute;
-    font-size: 84px;
+    font-family: Georgia, serif;
+    font-size: 110px;
     font-weight: 900;
     line-height: 1;
-    color: #c4d1ff;
+    color: var(--quote-mark);
+    -webkit-user-select: none;
     user-select: none;
+    pointer-events: none;
 }
 
 .quote-side.left {
-    top: -4px;
-    left: -2px;
+    top: 14px;
+    left: 20px;
 }
 
 .quote-side.right {
-    top: 141px;
-    right: -2px;
+    bottom: -34px;
+    right: 22px;
+}
+
+.fav {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    z-index: 2;
+    font-size: 20px;
+}
+
+.fav.active {
+    color: #e5484d;
+    border-color: #e5484d;
 }
 
 /* Кнопки */
@@ -73,19 +272,36 @@ body {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 21px;
+    gap: 10px;
+    margin-top: 26px;
 }
 
 .buttons button {
-    height: 58px;
-    padding: 0 26px;
-    border: 4px solid #d6d6d6;
-    border-radius: 15px;
-    background: #5035f2;
-    color: #ffffff;
-    font-size: 16.5px;
+    height: 52px;
+    padding: 0 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
     font-weight: 700;
+    box-shadow: 0 6px 16px -10px var(--shadow);
+}
+
+.buttons button.primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px -10px var(--shadow);
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.buttons button.primary:hover {
+    background: var(--accent-dark);
 }
 
 button {
@@ -94,60 +310,182 @@ button {
     transition: 0.2s;
 }
 
-.buttons button:hover {
-    background: #3f25d9;
-    transform: translateY(-2px);
-}
-
-.buttons button:disabled {
+button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none !important;
 }
 
-.hint {
-    margin-top: 42px;
-    text-align: center;
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Результаты и избранное */
+.lists {
+    margin-top: 44px;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 3px solid transparent;
+}
+
+.tab[hidden] {
+    display: none;
+}
+
+.tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.tab span {
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.list-title {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.list-title[hidden] {
+    display: none;
+}
+
+.list {
+    list-style: none;
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.item {
+    width: 100%;
+    text-align: left;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item:hover {
+    border-color: var(--accent);
+    transform: translateX(3px);
+}
+
+.item.current {
+    border-color: var(--accent);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.item-text {
+    font-family: var(--quote-font);
     font-size: 16px;
-    color: #66758c;
+    line-height: 24px;
+    font-style: italic;
+}
+
+.item-author {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.empty {
+    padding: 22px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Уведомление */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: var(--title);
+    color: var(--bg);
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 /* Телефоны */
 @media (max-width: 600px) {
     body {
-        padding: 24px 16px;
+        padding: 24px 16px 50px;
     }
 
     .page-title {
-        font-size: 28px;
+        font-size: 26px;
+        line-height: 34px;
+        padding-right: 48px;
     }
 
-    .quote-content {
-        margin-left: 0;
-        margin-right: 0;
-        padding: 40px 8px 50px;
+    .card {
+        padding: 60px 24px 48px;
         min-height: 0;
     }
 
     #quote {
-        font-size: 21px;
-        line-height: 31px;
+        font-size: 22px;
+        line-height: 33px;
     }
 
     #author {
-        margin-top: 20px;
-        font-size: 18px;
+        margin-top: 22px;
+        font-size: 17px;
     }
 
     .quote-side {
-        font-size: 60px;
+        font-size: 76px;
     }
 
-    .quote-side.right {
-        top: auto;
-        bottom: 0;
+    .buttons button {
+        flex: 1 1 calc(50% - 10px);
+        padding: 0 12px;
     }
 
-    .hint {
-        margin-top: 24px;
+    .buttons button.primary {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
