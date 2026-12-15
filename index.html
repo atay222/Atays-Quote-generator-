@@ -4,37 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quote Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="atay.png.jpeg">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="bg" aria-hidden="true"></div>
 
     <main class="container">
+        <header class="top">
+            <h1 class="page-title"><span class="title-quote">❞</span> Quote Generator</h1>
+            <button id="theme" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        </header>
 
-        <h1 class="page-title">
-            <span class="title-quote">❞</span> Quote Generator
-        </h1>
+        <form id="search-form" class="search" role="search">
+            <input id="search" type="search" list="authors" autocomplete="off"
+                   placeholder="Type an author, e.g. Einstein…" aria-label="Search by author">
+            <datalist id="authors"></datalist>
+            <button type="submit">Search</button>
+        </form>
 
-        <div class="quote-content">
+        <section class="card">
             <span class="quote-side left">“</span>
-
-            <p id="quote">Loading quote...</p>
-            <span id="author"></span>
-
+            <div id="quote-box" class="quote-content">
+                <p id="quote">Loading quote...</p>
+                <span id="author" role="button" tabindex="0"></span>
+            </div>
             <span class="quote-side right">”</span>
-        </div>
+            <button id="fav" class="icon-btn fav" aria-label="Add to favorites" title="Add to favorites">♡</button>
+        </section>
 
         <div class="buttons">
-            <button id="new-quote">⇄ New Quote</button>
+            <button id="new-quote" class="primary">⇄ New Quote</button>
             <button id="copy">📋 Copy</button>
+            <button id="daily">☀️ Quote of the day</button>
         </div>
 
-        <p class="hint">
-            Click the button to generate a new inspirational quote
-        </p>
-
+        <section class="lists">
+            <div class="tabs" role="tablist">
+                <button class="tab" data-tab="results" role="tab" hidden>Results <span id="res-count">0</span></button>
+                <button class="tab active" data-tab="favorites" role="tab">Favorites <span id="fav-count">0</span></button>
+            </div>
+            <p id="list-title" class="list-title" hidden></p>
+            <ul id="list" class="list"></ul>
+        </section>
     </main>
 
+    <div id="toast" class="toast" role="status"></div>
 </body>
 </html>
